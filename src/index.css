@@ -1,0 +1,91 @@
+/* Modernized CSS styles */
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --primary-color: #306aac;
+  --secondary-color: #6b6b6b;
+  --nav-bg: rgba(51, 51, 51, 0.85); /* Glassmorphism effect */
+  --card-bg: #f9f9f9;
+  --hover-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  
+  /* Transition timings for micro-animations */
+  --transition-fast: 0.2s ease-in-out;
+  --transition-medium: 0.3s ease-in-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --primary-color: #4da6ff;
+    --secondary-color: #a0a0a0;
+    --nav-bg: rgba(18, 18, 18, 0.85);
+    --card-bg: #1e1e1e;
+    --hover-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  }
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color var(--transition-medium), color var(--transition-medium);
+}
+
+.navbar {
+  background-color: var(--nav-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background-color var(--transition-medium);
+}
+
+.nav-link {
+  color: var(--text-color) !important;
+  position: relative;
+}
+
+/* Micro-animations */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 10px;
+  left: 20px;
+  background-color: var(--primary-color);
+  transition: width var(--transition-fast);
+}
+
+.nav-link:hover::after {
+  width: calc(100% - 40px);
+}
+
+.nav-link:hover {
+  text-decoration: none !important;
+}
+
+/* Card Hover Effects */
+.w-inline-block img {
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.w-inline-block:hover img {
+  transform: translateY(-5px);
+  box-shadow: var(--hover-shadow);
+}
+
+.heading-2 {
+  color: var(--primary-color) !important;
+}
+
+.project-description {
+  color: var(--text-color) !important;
+}
+
+.footer {
+  background-color: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
